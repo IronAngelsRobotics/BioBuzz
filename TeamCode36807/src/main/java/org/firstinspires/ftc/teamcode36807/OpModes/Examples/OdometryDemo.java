@@ -26,16 +26,16 @@ import org.firstinspires.ftc.teamcode36807.Robots.BeezyBot;
 @TeleOp(name="Odometry")
 @Disabled
 public class OdometryDemo extends LinearOpMode {
-    BeezyBot robot;
+    GoBildaPinpointDriver odom;
 
     @Override
     public void runOpMode() {
-        // Call robot.odom.setEncoderDirections() to reverse to x/y as necessary.
-        robot = new BeezyBot(hardwareMap);
-        robot.odom.resetPosAndIMU();
+        // Change the name 'pinpoint' as necessary to match the control hub config.
+        // Call odom.setEncoderDirections() to reverse to x/y as necessary.
+        odom = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+        odom.resetPosAndIMU();
 
-        telemetry.addLine("Pinpoint ready");
-        telemetry.addLine("Place robot at starting position.");
+        telemetry.addLine("Push robot");
         telemetry.update();
 
         waitForStart();
@@ -43,14 +43,14 @@ public class OdometryDemo extends LinearOpMode {
         while (opModeIsActive()) {
 
             // Must be called before reading position.
-            robot.odom.update();
+            odom.update();
 
-            double x = robot.odom.getPosX(DistanceUnit.INCH);
-            double y = robot.odom.getPosY(DistanceUnit.INCH);
+            double x = odom.getPosX(DistanceUnit.INCH);
+            double y = odom.getPosY(DistanceUnit.INCH);
 
-            double heading = robot.odom.getHeading(AngleUnit.DEGREES);
-            double velocityX = robot.odom.getVelX(DistanceUnit.INCH);
-            double velocityY = robot.odom.getVelY(DistanceUnit.INCH);
+            double heading = odom.getHeading(AngleUnit.DEGREES);
+            double velocityX = odom.getVelX(DistanceUnit.INCH);
+            double velocityY = odom.getVelY(DistanceUnit.INCH);
 
             telemetry.addLine("=== PINPOINT TEST ===");
             telemetry.addData("RobotX", "%.2f in", x);
